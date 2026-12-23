@@ -29,8 +29,18 @@ final class KeyboardUITests: XCTestCase {
         shot("3-typed")
         print("TYPED [\(editor.value as? String ?? "")]")
         if app.buttons["Keyboard settings"].exists { app.buttons["Keyboard settings"].tap(); sleep(1); shot("4-settings") }
+        if app.buttons["Keyboard settings"].exists { app.buttons["Keyboard settings"].tap() }
+        // Drag both dots up toward the middle of the screen, where the thumbs are.
+        for (x, y) in [(73, 706), (758, 703)] as [(CGFloat, CGFloat)] {
+            at(x, y).press(forDuration: 0.1, thenDragTo: at(x, y - 230), withVelocity: .default, thenHoldForDuration: 0.2)
+            sleep(1)
+        }
+        shot("5-raised")
+        at(95, 756 - 230).tap(); at(692, 757 - 230).tap()   // q and p in their new place
+        sleep(1); shot("6-raised-typed")
+        print("TYPED2 [\(editor.value as? String ?? "")]")
         XCUIDevice.shared.orientation = .landscapeLeft
-        sleep(3); shot("5-landscape")
+        sleep(3); shot("7-landscape")
         XCUIDevice.shared.orientation = .portrait
     }
 }

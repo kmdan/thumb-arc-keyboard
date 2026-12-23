@@ -188,6 +188,10 @@ struct Geometry {
         for k in keys {
             for i in k.shape.indices {
                 let a = k.shape[i], b = k.shape[(i + 1) % k.shape.count]
+                // Corners can poke out between two scan lines, so they count on both neighbours.
+                for g in [Int(floor(a.y)), Int(ceil(a.y))] {
+                    if k.side == .left { L[g] = max(L[g] ?? -.infinity, a.x) } else { R[g] = min(R[g] ?? .infinity, a.x) }
+                }
                 if abs(a.y - b.y) < 1e-6 { continue }
                 var g = Int(ceil(min(a.y, b.y)))
                 while CGFloat(g) <= max(a.y, b.y) {

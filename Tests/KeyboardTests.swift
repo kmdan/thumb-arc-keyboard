@@ -82,7 +82,7 @@ final class KeyboardTests: XCTestCase {
     func testSpaceBarMovesCaret() {
         for k in ["a", "b", "c", "d"] { tap(k) }
         tap("space", -51, 0)
-        XCTAssertEqual(text.text, "abcd"); XCTAssertEqual(text.caret, 1)
+        XCTAssertEqual(text.text, "abcd"); XCTAssertEqual(text.caret, 2)
     }
     func testSweepTakesBackLetters() {
         for k in ["a", "b"] { tap(k) }

@@ -24,7 +24,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -configuration Release -sdk iphoneos \
-            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee out/build.log | tail -40
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build 2>&1 | tee out/build.log | tail -40
           mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/ThumbArc.app Payload/
           ls -R Payload | head -30
           zip -qry out/ThumbArc.ipa Payload
