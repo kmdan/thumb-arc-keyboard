@@ -68,7 +68,8 @@ final class KeyboardView: UIView {
                             size: KeySize.all[min(max(settings.sizeIndex, 0), KeySize.all.count - 1)],
                             bend: settings.bend, placement: placement)
         pressed = []
-        onHeight?(wantedHeight)
+        // Not during a drag: while the keyboard resizes, iPadOS reports touches in the wrong place.
+        if drags.isEmpty { onHeight?(wantedHeight) }
         setNeedsDisplay()
     }
 
@@ -126,6 +127,12 @@ final class KeyboardView: UIView {
             accent.withAlphaComponent(0.6).setStroke(); p.stroke()
         }
         drawPop()
+        if !drags.isEmpty, g.highest < lift - 6 {
+            let s = "Let go to raise the keyboard" as NSString
+            let at: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 17, weight: .semibold), .foregroundColor: accent]
+            let z = s.size(withAttributes: at)
+            s.draw(at: CGPoint(x: (bounds.width - z.width) / 2, y: lift + 14), withAttributes: at)
+        }
     }
 
     private func symbolName(_ id: String) -> String? {
@@ -263,6 +270,7 @@ final class KeyboardView: UIView {
                 for s in Side.allCases { let o = pl.offset(s), d = geometry.pushed[s]!; pl.setOffset(s, CGPoint(x: o.x + d.x, y: o.y + d.y)) }
                 placement = pl
             }
+            if drags.isEmpty { onHeight?(wantedHeight) }
             setNeedsDisplay()
             return
         }

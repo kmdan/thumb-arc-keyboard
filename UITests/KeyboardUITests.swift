@@ -39,6 +39,7 @@ final class KeyboardUITests: XCTestCase {
         at(95, 756 - 230).tap(); at(692, 757 - 230).tap()   // q and p in their new place
         sleep(1); shot("6-raised-typed")
         print("TYPED2 [\(editor.value as? String ?? "")]")
+        XCTAssertEqual(editor.value as? String, "Xvm.qp", "the raised keys are not where the dots were dragged")
         XCUIDevice.shared.orientation = .landscapeLeft
         sleep(3); shot("7-landscape")
         XCUIDevice.shared.orientation = .portrait
