@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: build, cancel-in-progress: true }
+concurrency: { group: "build-${{ github.ref_name }}", cancel-in-progress: true }
 jobs:
   build:
     strategy:
@@ -76,9 +76,9 @@ jobs:
           rm -rf /tmp/o && mkdir /tmp/o && cp -R out/. /tmp/o/ && cd /tmp/o && rm -f ThumbArc.ipa
           for f in *.log; do tail -c 400000 "$f" > t && mv t "$f"; done
           echo "${{ github.sha }} ${{ job.status }} ui=${{ steps.test.outcome }}" > status.txt
-          git init -q -b results-${{ matrix.mac }} && git add -A
+          git init -q -b results-${{ github.ref_name }} && git add -A
           git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" results-${{ matrix.mac }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" results-${{ github.ref_name }}
       - name: Publish the installable file
         if: success() && github.ref == 'refs/heads/main' && matrix.mac == 'macos-26'
         env: { GH_TOKEN: "${{ github.token }}" }
