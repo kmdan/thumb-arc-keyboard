@@ -7,6 +7,25 @@ permissions:
   contents: write
 concurrency: { group: "build-${{ github.ref_name }}", cancel-in-progress: true }
 jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the installable file
+        run: |
+          brew install xcodegen && xcodegen generate
+          xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/ThumbArc.app Payload/
+          test -d Payload/ThumbArc.app/PlugIns/ThumbArcKeyboard.appex
+          zip -qry ThumbArc.ipa Payload
+      - name: Publish it
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Thumb Arc keyboard" --notes "Download ThumbArc.ipa and open it in SideStore. It is unsigned; SideStore signs it with your Apple account."
+          gh release upload latest ThumbArc.ipa --clobber
   build:
     strategy:
       fail-fast: false
@@ -79,9 +98,3 @@ jobs:
           git init -q -b results-${{ github.ref_name }} && git add -A
           git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" results-${{ github.ref_name }}
-      - name: Publish the installable file
-        if: success() && github.ref == 'refs/heads/main' && matrix.mac == 'macos-26'
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Thumb Arc keyboard" --notes "Download ThumbArc.ipa and open it in SideStore. It is unsigned; SideStore signs it with your Apple account."
-          gh release upload latest out/ThumbArc.ipa --clobber
