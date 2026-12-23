@@ -1,7 +1,7 @@
 name: Build
 on:
   push:
-    branches: [main, swift-keyboard]
+    branches: [main, swift-keyboard, drag-check]
   workflow_dispatch:
 permissions:
   contents: write

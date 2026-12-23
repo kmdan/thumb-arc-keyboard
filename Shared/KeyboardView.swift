@@ -202,12 +202,19 @@ final class KeyboardView: UIView {
     private var drags: [Side: Drag] = [:]
     private var repeating: (id: Int, timer: Timer)?
 
-    override func touchesBegan(_ ts: Set<UITouch>, with e: UIEvent?) { for t in ts { began(t.hash, canvas(t.location(in: self)), t.timestamp) } }
-    override func touchesMoved(_ ts: Set<UITouch>, with e: UIEvent?) {
-        for t in ts { moved(t.hash, (e?.coalescedTouches(for: t) ?? [t]).map { canvas($0.location(in: self)) }) }
+    var trace: [String] = []
+    private func note(_ s: String, _ t: UITouch) {
+        guard !drags.isEmpty || s == "B" else { return }
+        let w = t.location(in: nil)
+        trace.append("\(s) y\(Int(t.location(in: self).y)) w\(Int(w.y)) b\(Int(bounds.height)) W\(Int(window?.bounds.height ?? 0)) want\(Int(wantedHeight))")
+        isAccessibilityElement = true; accessibilityIdentifier = "board"; accessibilityLabel = trace.suffix(60).joined(separator: " | ")
     }
-    override func touchesEnded(_ ts: Set<UITouch>, with e: UIEvent?) { for t in ts { ended(t.hash) } }
-    override func touchesCancelled(_ ts: Set<UITouch>, with e: UIEvent?) { for t in ts { ended(t.hash) } }
+    override func touchesBegan(_ ts: Set<UITouch>, with e: UIEvent?) { for t in ts { note("B", t); began(t.hash, canvas(t.location(in: self)), t.timestamp) } }
+    override func touchesMoved(_ ts: Set<UITouch>, with e: UIEvent?) {
+        for t in ts { note("M", t); moved(t.hash, (e?.coalescedTouches(for: t) ?? [t]).map { canvas($0.location(in: self)) }) }
+    }
+    override func touchesEnded(_ ts: Set<UITouch>, with e: UIEvent?) { for t in ts { note("E", t); ended(t.hash) } }
+    override func touchesCancelled(_ ts: Set<UITouch>, with e: UIEvent?) { for t in ts { note("C", t); ended(t.hash) } }
 
     func began(_ id: Int, _ p: CGPoint, _ time: TimeInterval) {
         let g = geometry!

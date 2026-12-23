@@ -32,8 +32,9 @@ final class KeyboardUITests: XCTestCase {
         if app.buttons["Keyboard settings"].exists { app.buttons["Keyboard settings"].tap() }
         // Drag both dots up toward the middle of the screen, where the thumbs are.
         for (x, y) in [(73, 706), (758, 703)] as [(CGFloat, CGFloat)] {
-            at(x, y).press(forDuration: 0.1, thenDragTo: at(x, y - 230), withVelocity: .default, thenHoldForDuration: 0.2)
+            at(x, y).press(forDuration: 0.1, thenDragTo: at(x, y - 230), withVelocity: .slow, thenHoldForDuration: 0.5)
             sleep(1)
+            for e in app.descendants(matching: .any).matching(identifier: "board").allElementsBoundByIndex.prefix(1) { print("TRACE \(e.label)") }
         }
         shot("5-raised")
         at(95, 756 - 230).tap(); at(692, 757 - 230).tap()   // q and p in their new place
