@@ -1,0 +1,68 @@
+name: Build
+on:
+  push:
+    branches: [main, swift-keyboard]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: build, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the Xcode project
+        run: |
+          mkdir -p out
+          brew install xcodegen
+          xcodegen generate
+      - name: Build the installable file
+        run: |
+          set -o pipefail
+          xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee out/build.log | tail -40
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/ThumbArc.app Payload/
+          ls -R Payload | head -30
+          zip -qry out/ThumbArc.ipa Payload
+      - name: Test
+        id: test
+        if: always()
+        run: |
+          set -o pipefail
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['version'].startswith('27.0') and x['isAvailable']]; print(r[0]['identifier'])")
+          TYPE=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devicetypes']; print(next((x['identifier'] for x in d if '9th generation' in x['name'] and x['name'].startswith('iPad (')), next(x['identifier'] for x in d if x['name']=='iPad (A16)')))")
+          echo "$RUNTIME $TYPE" | tee out/device.txt
+          UDID=$(xcrun simctl create Test "$TYPE" "$RUNTIME" || xcrun simctl create Test "com.apple.CoreSimulator.SimDeviceType.iPad-A16" "$RUNTIME")
+          xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b | tail -2
+          xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -destination "id=$UDID" -derivedDataPath build CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing 2>&1 | tee out/build-tests.log | tail -20
+          # Install, then switch the keyboard on the way Settings would.
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/ThumbArc.app
+          xcrun simctl spawn "$UDID" defaults write .GlobalPreferences AppleKeyboards -array com.kmdan.thumbarc.keyboard "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji"
+          xcrun simctl spawn "$UDID" defaults write .GlobalPreferences AppleKeyboardsExpanded -int 1
+          xcrun simctl spawn "$UDID" defaults write com.apple.Preferences AppleKeyboardsExpanded -int 1
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl shutdown "$UDID"; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b | tail -2
+          xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -destination "id=$UDID" -derivedDataPath build -resultBundlePath out/result.xcresult test-without-building 2>&1 | tee out/test.log | tail -60
+      - name: Collect pictures
+        if: always()
+        run: |
+          xcrun xcresulttool export attachments --path out/result.xcresult --output-path out/pictures || true
+          rm -rf out/result.xcresult
+      - name: Share the results
+        if: always()
+        run: |
+          rm -rf /tmp/o && mkdir /tmp/o && cp -R out/. /tmp/o/ && cd /tmp/o && rm -f ThumbArc.ipa
+          for f in *.log; do tail -c 400000 "$f" > t && mv t "$f"; done
+          echo "${{ github.sha }} ${{ job.status }} test=${{ steps.test.outcome }}" > status.txt
+          git init -q -b build-results && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" build-results
+      - name: Publish the installable file
+        if: success() && github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Thumb Arc keyboard" --notes "Download ThumbArc.ipa and open it in SideStore. It is unsigned; SideStore signs it with your Apple account."
+          gh release upload latest out/ThumbArc.ipa --clobber
