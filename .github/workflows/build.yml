@@ -8,10 +8,11 @@ permissions:
 concurrency: { group: build, cancel-in-progress: true }
 jobs:
   build:
-    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix: { mac: [macos-26, xcode-27] }
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 60
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
       - name: Generate the Xcode project
@@ -30,10 +31,11 @@ jobs:
       - name: Start a simulated iPad
         timeout-minutes: 12
         run: |
-          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['version'].startswith('27.0') and x['isAvailable']]; print(r[0]['identifier'])")
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']]; print(max(r,key=lambda x:[int(n) for n in x['version'].split('.')])['identifier'])")
           TYPE=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devicetypes']; print(next((x['identifier'] for x in d if '9th generation' in x['name'] and x['name'].startswith('iPad (')), next(x['identifier'] for x in d if x['name']=='iPad (A16)')))")
           UDID=$(xcrun simctl create Test "$TYPE" "$RUNTIME" || xcrun simctl create Test "com.apple.CoreSimulator.SimDeviceType.iPad-A16" "$RUNTIME")
-          echo "$RUNTIME $TYPE $UDID" | tee out/device.txt
+          xcodebuild -version | tee out/device.txt
+          echo "$RUNTIME $TYPE $UDID" | tee -a out/device.txt
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
           xcrun simctl bootstatus "$UDID" -b 2>&1 | tail -5 | tee -a out/device.txt
@@ -74,11 +76,11 @@ jobs:
           rm -rf /tmp/o && mkdir /tmp/o && cp -R out/. /tmp/o/ && cd /tmp/o && rm -f ThumbArc.ipa
           for f in *.log; do tail -c 400000 "$f" > t && mv t "$f"; done
           echo "${{ github.sha }} ${{ job.status }} ui=${{ steps.test.outcome }}" > status.txt
-          git init -q -b build-results && git add -A
+          git init -q -b results-${{ matrix.mac }} && git add -A
           git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" build-results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" results-${{ matrix.mac }}
       - name: Publish the installable file
-        if: success() && github.ref == 'refs/heads/main'
+        if: success() && github.ref == 'refs/heads/main' && matrix.mac == 'macos-26'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release view latest >/dev/null 2>&1 || gh release create latest --title "Thumb Arc keyboard" --notes "Download ThumbArc.ipa and open it in SideStore. It is unsigned; SideStore signs it with your Apple account."
