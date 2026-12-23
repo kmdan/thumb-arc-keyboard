@@ -1,0 +1,43 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -destination id=A343781C-2718-4323-AE04-0B048AF24BB1 -derivedDataPath build "-only-testing:ThumbArcTests" test-without-building
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:A343781C-2718-4323-AE04-0B048AF24BB1, OS:26.5, name:Test }
+{ platform:iOS Simulator, arch:x86_64, id:A343781C-2718-4323-AE04-0B048AF24BB1, OS:26.5, name:Test }
+2026-12-23 13:32:29.410132+0000 ThumbArc[17814:55101] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-23 13:32:29.540294+0000 ThumbArc[17814:55102] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'All tests' started at 2026-12-23 13:32:31.109.
+Test Suite 'ThumbArcTests.xctest' started at 2026-12-23 13:32:31.109.
+Test Suite 'KeyboardTests' started at 2026-12-23 13:32:31.110.
+Test Case '-[ThumbArcTests.KeyboardTests testCapitals]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testCapitals]' passed (0.009 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testDragDot]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testDragDot]' passed (0.090 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testFloatingWidth]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testFloatingWidth]' passed (0.005 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testNoOverlapsAnywhere]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testNoOverlapsAnywhere]' passed (16.987 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testRollingKeepsAccent]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testRollingKeepsAccent]' passed (0.003 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testSpaceBarMovesCaret]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testSpaceBarMovesCaret]' passed (0.004 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testSweepTakesBackLetters]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testSweepTakesBackLetters]' passed (0.015 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testTypingAndAccents]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testTypingAndAccents]' passed (0.011 seconds).
+Test Suite 'KeyboardTests' passed at 2026-12-23 13:32:48.239.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 17.125 (17.130) seconds
+Test Suite 'ThumbArcTests.xctest' passed at 2026-12-23 13:32:48.265.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 17.125 (17.155) seconds
+Test Suite 'All tests' passed at 2026-12-23 13:32:48.265.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 17.125 (17.156) seconds
+2026-12-23 13:32:49.419 xcodebuild[16056:49188] [MT] IDETestOperationsObserverDebug: 83.100 elapsed -- Testing started completed.
+2026-12-23 13:32:49.419 xcodebuild[16056:49188] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 13:32:49.419 xcodebuild[16056:49188] [MT] IDETestOperationsObserverDebug: 83.100 sec, +83.100 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/thumb-arc-keyboard/thumb-arc-keyboard/build/Logs/Test/Test-ThumbArc-2026.12.23_13-31-19-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,255 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -destination id=A343781C-2718-4323-AE04-0B048AF24BB1 -derivedDataPath build "-only-testing:ThumbArcUITests" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 400 -resultBundlePath out/result.xcresult test-without-building
+
+Writing result bundle at path:
+	/Users/runner/work/thumb-arc-keyboard/thumb-arc-keyboard/out/result.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:A343781C-2718-4323-AE04-0B048AF24BB1, OS:26.5, name:Test }
+{ platform:iOS Simulator, arch:x86_64, id:A343781C-2718-4323-AE04-0B048AF24BB1, OS:26.5, name:Test }
+2026-12-23 13:35:37.340855+0000 ThumbArcUITests-Runner[21009:65369] [Default] Running tests...
+2026-12-23 13:35:37.542031+0000 ThumbArcUITests-Runner[21009:65369] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+2026-12-23 13:35:37.549371+0000 ThumbArcUITests-Runner[21009:66799] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-23 13:35:37.592870+0000 ThumbArcUITests-Runner[21009:66803] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[21009]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109b34310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109a98398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-23 13:35:53.584.
+Test Suite 'ThumbArcUITests.xctest' started at 2026-12-23 13:35:53.586.
+Test Suite 'KeyboardUITests' started at 2026-12-23 13:35:53.586.
+Test Case '-[ThumbArcUITests.KeyboardUITests testRealKeyboard]' started.
+    t =     0.00s Start Test at 2026-12-23 13:35:53.587
+    t =     1.31s Set Up
+    t =     1.32s Open com.kmdan.thumbarc
+    t =     1.33s     Launch com.kmdan.thumbarc
+2026-12-23 13:35:57.798 xcodebuild[19755:61477] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 13:35:57.799 xcodebuild[19755:61477] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.99s         Setting up automation session
+    t =    13.28s         Wait for com.kmdan.thumbarc to idle
+    t =    15.00s Waiting 20.0s for "editor" TextView to exist
+    t =    16.03s     Checking `Expect predicate `existsNoRetry == 1` for object "editor" TextView`
+    t =    16.03s         Checking existence of `"editor" TextView`
+    t =    16.12s Tap "editor" TextView
+    t =    16.12s     Wait for com.kmdan.thumbarc to idle
+    t =    16.13s     Find the "editor" TextView
+    t =    16.14s     Check for interrupting elements affecting "editor" TextView
+    t =    16.22s         Wait for com.apple.springboard to idle
+    t =    16.37s     Synthesize event
+    t =    16.80s     Wait for com.kmdan.thumbarc to idle
+    t =    22.73s Added attachment named '1-first-keyboard'
+    t =    22.73s Checking existence of `"Keyboard settings" Button`
+    t =    22.82s Checking existence of `"Keyboard settings" Button`
+    t =    22.87s Checking existence of `"Keyboard settings" Button`
+    t =    22.90s Checking existence of `"Keyboard settings" Button`
+KEYBOARD-FOUND true
+    t =    22.93s Requesting snapshot of accessibility hierarchy for app with pid 21664
+    t =    23.07s Requesting snapshot of accessibility hierarchy for app with pid 21664
+TREE Attributes: Application, 0x1176988c0, pid: 21664, label: 'Thumb Arc'
+Element subtree:
+ →Application, 0x1176988c0, pid: 21664, label: 'Thumb Arc'
+    Window (Main), 0x117698b40, {{0.0, 0.0}, {810.0, 1080.0}}
+      Other, 0x117698c80, {{0.0, 0.0}, {810.0, 1080.0}}
+        Other, 0x117698dc0, {{0.0, 0.0}, {810.0, 1080.0}}
+          Other, 0x117698f00, {{0.0, 0.0}, {810.0, 1080.0}}
+            Other, 0x117699040, {{0.0, 0.0}, {810.0, 1080.0}}
+              StaticText, 0x117699680, {{24.0, 56.0}, {174.0, 41.0}}, label: 'Thumb Arc'
+              StaticText, 0x1176997c0, {{24.0, 113.0}, {747.5, 64.5}}, label: '1. Open Settings, then General, Keyboard, Keyboards, Add New Keyboard, and choose Thumb Arc.
+2. Tap the box below and hold the globe key to switch to Thumb Arc.
+3. Drag the blue dots, or sweep both thumbs together, to place the two halves.'
+              TextView, 0x117699900, {{24.0, 193.5}, {762.0, 170.0}}, identifier: 'editor', Keyboard Focused, Focused
+                Other, 0x117699a40, {{24.0, 193.5}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                  Other, 0x117699cc0, {{24.0, 193.5}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                    Other, 0x117699f40, {{16.8, 180.0}, {16.5, 16.5}}
+                    Other, 0x117699b80, {{24.0, 193.5}, {2.0, 0.0}}
+                  Other, 0x11769a080, {{24.0, 193.5}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                    Other, 0x117699400, {{16.8, 180.0}, {16.5, 16.5}}
+                    Other, 0x117699180, {{24.0, 193.5}, {2.0, 0.0}}
+                Other, 0x117699e00, {{753.0, 193.5}, {30.0, 170.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                  Other, 0x1176992c0, {{780.0, 325.5}, {3.0, 35.0}}
+              StaticText, 0x117699540, {{24.0, 379.5}, {724.0, 42.5}}, label: 'Flick a vowel up for á é í ó ú, further up for ő ű, down for ö ü, or hold it and slide. Slide along the space bar to move the cursor.'
+    Window, 0x11769a1c0, {{0.0, 0.0}, {810.0, 1080.0}}
+      Other, 0x11769a300, {{0.0, 0.0}, {810.0, 1080.0}}
+        Other, 0x11769a440, {{0.0, 0.0}, {810.0, 1080.0}}
+        Other, 0x11769a580, {{0.0, 635.0}, {810.0, 445.0}}
+          Other, 0x11769a6c0, {{0.0, 635.0}, {810.0, 445.0}}, identifier: 'inputView'
+    Window, 0x11769a800, {{0.0, 0.0}, {810.0, 1080.0}}
+      Other, 0x11769a940, {{0.0, 0.0}, {810.0, 1080.0}}
+        Other, 0x11769aa80, {{0.0, 635.0}, {810.0, 445.0}}
+          Other, 0x11769abc0, {{0.0, 635.0}, {810.0, 55.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x11769ad00, {{0.0, 635.0}, {810.0, 55.0}}
+              Other, 0x11769ae40, {{0.0, 635.0}, {405.0, 49.0}}, identifier: 'LeftButtonBar'
+                Other, 0x11769af80, {{28.0, 635.0}, {377.0, 49.0}}
+                  Other, 0x11769b0c0, {{28.0, 636.0}, {114.0, 49.0}}
+                    Other, 0x11769b200, {{28.0, 636.0}, {22.0, 49.0}}
+                      Button, 0x11769b340, {{28.0, 636.0}, {22.0, 49.0}}, identifier: 'assistantUndo', label: 'undo', Disabled
+                    Other, 0x11769b480, {{74.0, 636.0}, {22.0, 49.0}}
+                      Button, 0x11769b5c0, {{74.0, 636.0}, {22.0, 49.0}}, identifier: 'assistantRedo', label: 'Redo', Disabled
+                    Other, 0x11769b700, {{120.0, 636.0}, {22.0, 49.0}}
+                      Button, 0x11769b840, {{120.0, 636.0}, {22.0, 49.0}}, identifier: 'assistantPaste:forEvent:', label: 'Paste', Disabled
+              Other, 0x11769b980, {{405.0, 635.0}, {405.0, 49.0}}, identifier: 'RightButtonBar'
+                Other, 0x11769bac0, {{405.0, 635.0}, {377.0, 49.0}}
+          Other, 0x11769bc00, {{0.0, 635.0}, {810.0, 445.0}}
+            Other, 0x11769bd40, {{0.0, 635.0}, {810.0, 445.0}}
+              Other, 0x11769be80, {{0.0, 635.0}, {810.0, 445.0}}
+              Other, 0x106e73480, {{0.0, 635.0}, {810.0, 445.0}}
+          Other, 0x106e735c0, {{0.0, 690.0}, {810.0, 390.0}}
+            Other, 0x106e73700, {{0.0, 690.0}, {810.0, 390.0}}
+              Other, 0x106e73840, {{0.0, 690.0}, {810.0, 390.0}}
+                Other, 0x106e73980, {{0.0, 690.0}, {810.0, 390.0}}
+                  Other, 0x106e73ac0, {{0.0, 690.0}, {810.0, 390.0}}
+                    Other, 0x106e73c00, {{0.0, 690.0}, {810.0, 390.0}}
+                      Other, 0x1176d0000, {{0.0, 690.0}, {810.0, 390.0}}
+                        Other, 0x1176d0140, {{0.0, 690.0}, {810.0, 390.0}}
+                          Other, 0x1176d0280, {{0.0, 690.0}, {810.0, 390.0}}
+                            Other, 0x1176d03c0, {{0.0, 690.0}, {810.0, 390.0}}
+                            Other, 0x1176d0500, {{354.5, 1042.0}, {101.0, 36.0}}
+                              Button, 0x1176d0640, {{354.5, 1046.0}, {28.0, 28.0}}, label: 'Next keyboard'
+                              Button, 0x1176d0780, {{390.5, 1046.0}, {28.0, 28.0}}, label: 'Keyboard settings'
+                              Button, 0x1176d08c0, {{426.5, 1046.0}, {29.0, 28.0}}, label: 'Hide keyboard'
+Path to element:
+ →Application, 0x1176988c0, pid: 21664, label: 'Thumb Arc'
+Query chain:
+ →Find: Target Application 'com.kmdan.thumbarc'
+  Output: {
+    Application, 0x1176d0a00, pid: 21664, label: 'Thumb Arc'
+  }
+
+    t =    23.28s Added attachment named '2-thumb-arc'
+    t =    23.28s Find the Target Application 'com.kmdan.thumbarc'
+    t =    23.32s Find the Target Application 'com.kmdan.thumbarc'
+    t =    23.34s Tap Target Application 'com.kmdan.thumbarc'[0.00, 0.00] -> (129.6, 864.0)
+    t =    23.34s     Wait for com.kmdan.thumbarc to idle
+    t =    23.35s     Find the Target Application 'com.kmdan.thumbarc'
+    t =    23.38s     Check for interrupting elements affecting "Thumb Arc" Application
+    t =    23.42s         Wait for com.apple.springboard to idle
+    t =    23.46s     Synthesize event
+    t =    23.47s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    23.49s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    23.53s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    23.86s     Wait for com.kmdan.thumbarc to idle
+    t =    23.86s Tap Target Application 'com.kmdan.thumbarc'[0.00, 0.00] -> (202.5, 885.6)
+    t =    23.86s     Wait for com.kmdan.thumbarc to idle
+    t =    23.86s     Find the Target Application 'com.kmdan.thumbarc'
+    t =    23.90s     Check for interrupting elements affecting "Thumb Arc" Application
+    t =    23.94s         Wait for com.apple.springboard to idle
+    t =    23.97s     Synthesize event
+    t =    23.98s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    24.01s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    24.04s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    24.36s     Wait for com.kmdan.thumbarc to idle
+    t =    24.36s Tap Target Application 'com.kmdan.thumbarc'[0.00, 0.00] -> (648.0, 885.6)
+    t =    24.36s     Wait for com.kmdan.thumbarc to idle
+    t =    24.36s     Find the Target Application 'com.kmdan.thumbarc'
+    t =    24.39s     Check for interrupting elements affecting "Thumb Arc" Application
+    t =    24.41s         Wait for com.apple.springboard to idle
+    t =    24.44s     Synthesize event
+    t =    24.45s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    24.51s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    24.54s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    24.85s     Wait for com.kmdan.thumbarc to idle
+    t =    24.85s Tap Target Application 'com.kmdan.thumbarc'[0.00, 0.00] -> (704.7, 864.0)
+    t =    24.85s     Wait for com.kmdan.thumbarc to idle
+    t =    24.86s     Find the Target Application 'com.kmdan.thumbarc'
+    t =    24.88s     Check for interrupting elements affecting "Thumb Arc" Application
+    t =    24.91s         Wait for com.apple.springboard to idle
+    t =    24.94s     Synthesize event
+    t =    24.95s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    24.97s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    24.99s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    25.30s     Wait for com.kmdan.thumbarc to idle
+    t =    26.51s Added attachment named '3-typed'
+    t =    26.51s Find the "editor" TextView
+TYPED [Xvm.]
+    t =    26.54s Checking existence of `"Keyboard settings" Button`
+    t =    26.60s Tap "Keyboard settings" Button
+    t =    26.60s     Wait for com.kmdan.thumbarc to idle
+    t =    26.60s     Find the "Keyboard settings" Button
+    t =    26.64s     Check for interrupting elements affecting "Keyboard settings" Button
+    t =    26.67s         Wait for com.apple.springboard to idle
+    t =    26.71s     Synthesize event
+    t =    27.01s     Wait for com.kmdan.thumbarc to idle
+    t =    28.20s Added attachment named '4-settings'
+    t =    28.20s Checking existence of `"Keyboard settings" Button`
+    t =    28.26s Tap "Keyboard settings" Button
+    t =    28.26s     Wait for com.kmdan.thumbarc to idle
+    t =    28.27s     Find the "Keyboard settings" Button
+    t =    28.32s     Check for interrupting elements affecting "Keyboard settings" Button
+    t =    28.38s         Wait for com.apple.springboard to idle
+    t =    28.42s     Synthesize event
+    t =    28.76s     Wait for com.kmdan.thumbarc to idle
+    t =    28.76s Press Target Application 'com.kmdan.thumbarc'[0.00, 0.00] -> (73.0, 706.0) for 0.1 seconds, then drag to Target Application 'com.kmdan.thumbarc'[0.00, 0.00] -> (73.0, 476.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    28.77s     Wait for com.kmdan.thumbarc to idle
+    t =    28.79s     Find the Target Application 'com.kmdan.thumbarc'
+    t =    28.89s     Check for interrupting elements affecting "Thumb Arc" Application
+    t =    28.96s         Wait for com.apple.springboard to idle
+    t =    29.00s     Synthesize event
+    t =    29.03s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    29.08s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    29.17s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    29.22s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    29.28s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    30.38s     Wait for com.kmdan.thumbarc to idle
+    t =    31.42s Press Target Application 'com.kmdan.thumbarc'[0.00, 0.00] -> (758.0, 703.0) for 0.1 seconds, then drag to Target Application 'com.kmdan.thumbarc'[0.00, 0.00] -> (758.0, 473.0) with velocity of 500.00 pixels per second, and then hold for 0.2 seconds 
+    t =    31.42s     Wait for com.kmdan.thumbarc to idle
+    t =    31.43s     Find the Target Application 'com.kmdan.thumbarc'
+    t =    31.52s     Check for interrupting elements affecting "Thumb Arc" Application
+    t =    31.60s         Wait for com.apple.springboard to idle
+    t =    31.63s     Synthesize event
+    t =    31.63s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    31.73s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    31.83s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    31.86s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    31.92s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    33.00s     Wait for com.kmdan.thumbarc to idle
+    t =    35.56s Added attachment named '5-raised'
+    t =    35.56s Tap Target Application 'com.kmdan.thumbarc'[0.00, 0.00] -> (95.0, 526.0)
+    t =    35.56s     Wait for com.kmdan.thumbarc to idle
+    t =    35.57s     Find the Target Application 'com.kmdan.thumbarc'
+    t =    35.69s     Check for interrupting elements affecting "Thumb Arc" Application
+    t =    35.79s         Wait for com.apple.springboard to idle
+    t =    35.88s     Synthesize event
+    t =    35.89s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    35.98s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    36.06s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    36.45s     Wait for com.kmdan.thumbarc to idle
+    t =    36.45s Tap Target Application 'com.kmdan.thumbarc'[0.00, 0.00] -> (692.0, 527.0)
+    t =    36.45s     Wait for com.kmdan.thumbarc to idle
+    t =    36.46s     Find the Target Application 'com.kmdan.thumbarc'
+    t =    36.57s     Check for interrupting elements affecting "Thumb Arc" Application
+    t =    36.88s         Wait for com.apple.springboard to idle
+    t =    36.92s     Synthesize event
+    t =    36.98s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    37.03s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    37.26s         Find the Target Application 'com.kmdan.thumbarc'
+    t =    37.58s     Wait for com.kmdan.thumbarc to idle
+    t =    38.82s Added attachment named '6-raised-typed'
+    t =    38.82s Find the "editor" TextView
+TYPED2 [Xvm.p]
+    t =    38.96s Setting device orientation to Landscape Left
+    t =    38.99s     Device orientation changed to Landscape Left
+    t =    39.47s     Interface orientation changed to Landscape Right
+    t =    39.52s     Wait for com.kmdan.thumbarc to idle
+    t =    39.52s     Wait for com.apple.springboard to idle
+    t =    43.57s Added attachment named '7-landscape'
+    t =    43.57s Setting device orientation to Portrait
+    t =    43.59s     Device orientation changed to Portrait
+    t =    44.15s     Interface orientation changed to Portrait
+    t =    44.17s     Wait for com.kmdan.thumbarc to idle
+    t =    44.50s     Wait for com.apple.springboard to idle
+    t =    44.85s Tear Down
+Test Case '-[ThumbArcUITests.KeyboardUITests testRealKeyboard]' passed (46.618 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-23 13:36:40.207.
+	 Executed 1 test, with 0 failures (0 unexpected) in 46.618 (46.621) seconds
+Test Suite 'ThumbArcUITests.xctest' passed at 2026-12-23 13:36:40.209.
+	 Executed 1 test, with 0 failures (0 unexpected) in 46.618 (46.623) seconds
+Test Suite 'All tests' passed at 2026-12-23 13:36:40.209.
+	 Executed 1 test, with 0 failures (0 unexpected) in 46.618 (46.625) seconds
+2026-12-23 13:36:42.204 xcodebuild[19755:61477] [MT] IDETestOperationsObserverDebug: 129.161 elapsed -- Testing started completed.
+2026-12-23 13:36:42.204 xcodebuild[19755:61477] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 13:36:42.204 xcodebuild[19755:61477] [MT] IDETestOperationsObserverDebug: 129.161 sec, +129.161 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/thumb-arc-keyboard/thumb-arc-keyboard/out/result.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

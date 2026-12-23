@@ -1,0 +1,13 @@
+Xcode 26.6
+Build version 17F113
+com.apple.CoreSimulator.SimRuntime.iOS-26-5 com.apple.CoreSimulator.SimDeviceType.iPad-9th-generation A343781C-2718-4323-AE04-0B048AF24BB1
+	Waiting on System App
+
+[2026-12-23 13:29:07 +0000] Status=4294967295, isTerminal=YES, Elapsed=05:22.
+	Finished
+
+(
+    "com.kmdan.thumbarc.keyboard",
+    "en_US@sw=QWERTY;hw=Automatic",
+    "emoji@sw=Emoji"
+)
