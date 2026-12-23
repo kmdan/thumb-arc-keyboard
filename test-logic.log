@@ -1,0 +1,42 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -destination id=41DE668B-D771-4F83-9247-149AB9C08C38 -derivedDataPath build "-only-testing:ThumbArcTests" test-without-building
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:41DE668B-D771-4F83-9247-149AB9C08C38, OS:26.5, name:Test }
+{ platform:iOS Simulator, arch:x86_64, id:41DE668B-D771-4F83-9247-149AB9C08C38, OS:26.5, name:Test }
+Test Suite 'All tests' started at 2026-12-23 14:17:40.602.
+Test Suite 'ThumbArcTests.xctest' started at 2026-12-23 14:17:40.603.
+Test Suite 'KeyboardTests' started at 2026-12-23 14:17:40.603.
+Test Case '-[ThumbArcTests.KeyboardTests testCapitals]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testCapitals]' passed (0.011 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testDragDot]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testDragDot]' passed (0.098 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testFloatingWidth]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testFloatingWidth]' passed (0.004 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testNoOverlapsAnywhere]' started.
+2026-12-23 14:17:46.394425+0000 ThumbArc[18503:55213] [Client] XPC connection interrupted
+Test Case '-[ThumbArcTests.KeyboardTests testNoOverlapsAnywhere]' passed (15.726 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testRollingKeepsAccent]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testRollingKeepsAccent]' passed (0.004 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testSpaceBarMovesCaret]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testSpaceBarMovesCaret]' passed (0.003 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testSweepTakesBackLetters]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testSweepTakesBackLetters]' passed (0.014 seconds).
+Test Case '-[ThumbArcTests.KeyboardTests testTypingAndAccents]' started.
+Test Case '-[ThumbArcTests.KeyboardTests testTypingAndAccents]' passed (0.010 seconds).
+Test Suite 'KeyboardTests' passed at 2026-12-23 14:17:56.477.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 15.870 (15.874) seconds
+Test Suite 'ThumbArcTests.xctest' passed at 2026-12-23 14:17:56.478.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 15.870 (15.875) seconds
+Test Suite 'All tests' passed at 2026-12-23 14:17:56.478.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 15.870 (15.876) seconds
+2026-12-23 14:17:57.374 xcodebuild[15834:48224] [MT] IDETestOperationsObserverDebug: 82.774 elapsed -- Testing started completed.
+2026-12-23 14:17:57.374 xcodebuild[15834:48224] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 14:17:57.374 xcodebuild[15834:48224] [MT] IDETestOperationsObserverDebug: 82.774 sec, +82.774 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/thumb-arc-keyboard/thumb-arc-keyboard/build/Logs/Test/Test-ThumbArc-2026.12.23_14-16-26-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
