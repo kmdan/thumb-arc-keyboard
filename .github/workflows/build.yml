@@ -27,36 +27,53 @@ jobs:
           mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/ThumbArc.app Payload/
           ls -R Payload | head -30
           zip -qry out/ThumbArc.ipa Payload
-      - name: Test
-        id: test
-        if: always()
+      - name: Start a simulated iPad
+        timeout-minutes: 12
         run: |
-          set -o pipefail
           RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['version'].startswith('27.0') and x['isAvailable']]; print(r[0]['identifier'])")
           TYPE=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devicetypes']; print(next((x['identifier'] for x in d if '9th generation' in x['name'] and x['name'].startswith('iPad (')), next(x['identifier'] for x in d if x['name']=='iPad (A16)')))")
-          echo "$RUNTIME $TYPE" | tee out/device.txt
           UDID=$(xcrun simctl create Test "$TYPE" "$RUNTIME" || xcrun simctl create Test "com.apple.CoreSimulator.SimDeviceType.iPad-A16" "$RUNTIME")
-          xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b | tail -2
-          xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -destination "id=$UDID" -derivedDataPath build CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing 2>&1 | tee out/build-tests.log | tail -20
-          # Install, then switch the keyboard on the way Settings would.
+          echo "$RUNTIME $TYPE $UDID" | tee out/device.txt
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl bootstatus "$UDID" -b 2>&1 | tail -5 | tee -a out/device.txt
+      - name: Build for the simulator
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -destination "id=$UDID" -derivedDataPath build CODE_SIGN_IDENTITY=- build-for-testing 2>&1 | tee out/build-tests.log | tail -20
+      - name: Logic tests
+        if: always() && env.UDID != ''
+        timeout-minutes: 8
+        run: |
+          set -o pipefail
+          xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -destination "id=$UDID" -derivedDataPath build -only-testing:ThumbArcTests test-without-building 2>&1 | tee out/test-logic.log | tail -60
+      - name: Real keyboard test
+        id: test
+        if: always() && env.UDID != ''
+        timeout-minutes: 14
+        run: |
+          set -o pipefail
+          # Switch the keyboard on the way Settings would.
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/ThumbArc.app
           xcrun simctl spawn "$UDID" defaults write .GlobalPreferences AppleKeyboards -array com.kmdan.thumbarc.keyboard "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji"
           xcrun simctl spawn "$UDID" defaults write .GlobalPreferences AppleKeyboardsExpanded -int 1
-          xcrun simctl spawn "$UDID" defaults write com.apple.Preferences AppleKeyboardsExpanded -int 1
-          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
-          xcrun simctl shutdown "$UDID"; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b | tail -2
-          xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -destination "id=$UDID" -derivedDataPath build -resultBundlePath out/result.xcresult test-without-building 2>&1 | tee out/test.log | tail -60
+          xcrun simctl shutdown "$UDID"; xcrun simctl bootstatus "$UDID" -b | tail -2
+          xcrun simctl spawn "$UDID" defaults read .GlobalPreferences AppleKeyboards | tee -a out/device.txt
+          (sleep 420; xcrun simctl io "$UDID" screenshot out/late.png) &
+          xcodebuild -project ThumbArc.xcodeproj -scheme ThumbArc -destination "id=$UDID" -derivedDataPath build -only-testing:ThumbArcUITests -test-timeouts-enabled YES -maximum-test-execution-time-allowance 400 -resultBundlePath out/result.xcresult test-without-building 2>&1 | tee out/test-ui.log | tail -60
       - name: Collect pictures
         if: always()
         run: |
           xcrun xcresulttool export attachments --path out/result.xcresult --output-path out/pictures || true
           rm -rf out/result.xcresult
+          cp ~/Library/Logs/DiagnosticReports/ThumbArc* out/ 2>/dev/null || true
       - name: Share the results
         if: always()
         run: |
           rm -rf /tmp/o && mkdir /tmp/o && cp -R out/. /tmp/o/ && cd /tmp/o && rm -f ThumbArc.ipa
           for f in *.log; do tail -c 400000 "$f" > t && mv t "$f"; done
-          echo "${{ github.sha }} ${{ job.status }} test=${{ steps.test.outcome }}" > status.txt
+          echo "${{ github.sha }} ${{ job.status }} ui=${{ steps.test.outcome }}" > status.txt
           git init -q -b build-results && git add -A
           git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" build-results
